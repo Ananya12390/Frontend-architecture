@@ -1,0 +1,110 @@
+Role: IT Administrator
+
+(Full access to manage assets, users, reports, and system configuration)
+
+Page: /login
+
+Component: <AuthLayout /> – Centered authentication layout wrapper.
+Component: <LoginForm /> – Email & password input with validation.
+Component: <RememberMeCheckbox /> – Optional persistent login.
+Component: <ForgotPasswordLink /> – Redirect to reset page.
+
+Page: /dashboard
+
+Component: <AdminLayout /> – Main layout wrapper (Sidebar + TopNavbar).
+Component: <Sidebar /> – Navigation links (Dashboard, Assets, Users, Reports, Settings).
+Component: <TopNavbar /> – Displays profile dropdown and logout button.
+Component: <StatCards /> – Cards showing Total Assets, Assigned, Available, Under Repair.
+Component: <RecentActivitiesTable /> – Shows latest asset assignments and updates.
+Component: <QuickActionButtons /> – Add Asset, Add User, Generate Report.
+
+Page: /assets
+
+Component: <AdminLayout /> – Reused layout.
+Component: <AssetsHeader /> – Title and Add Asset button.
+Component: <AssetFilterBar /> – Search, filter by status, category.
+Component: <AssetsDataTable /> – Paginated table with sorting.
+Component: <AddAssetModal /> – Popup form to add asset.
+Component: <EditAssetModal /> – Update asset information.
+Component: <DeleteConfirmationModal /> – Confirm asset deletion.
+
+Page: /assets/[id]
+
+Component: <AdminLayout /> – Reused layout.
+Component: <AssetDetailsCard /> – Full asset information display.
+Component: <AssetAssignmentHistory /> – Timeline of assignments.
+Component: <AssignAssetButton /> – Opens assignment modal.
+Component: <MarkAsRepairButton /> – Change asset status.
+
+Page: /users
+
+Component: <AdminLayout /> – Reused layout.
+Component: <UsersHeader /> – Title and Add User button.
+Component: <UsersDataTable /> – List of all employees/admins.
+Component: <AddUserModal /> – Create new user form.
+Component: <EditUserModal /> – Update user role/details.
+Component: <DeactivateUserModal /> – Confirm deactivation.
+
+Page: /reports
+
+Component: <AdminLayout /> – Reused layout.
+Component: <ReportsFilterPanel /> – Date range & category filters.
+Component: <AssetUtilizationChart /> – Graph showing usage statistics.
+Component: <DownloadReportButton /> – Export as CSV/PDF.
+Component: <MaintenanceReportTable /> – Table of repair history.
+
+Page: /settings
+
+Component: <AdminLayout /> – Reused layout.
+Component: <ProfileSettingsForm /> – Update name/password.
+Component: <RoleManagementPanel /> – Define permissions.
+Component: <SystemPreferences /> – App-level configurations.
+
+Role: Asset Manager
+
+(Can manage assets but cannot manage system settings or admin users)
+
+Page: /dashboard
+
+Component: <ManagerLayout /> – Sidebar + TopNavbar.
+Component: <Sidebar /> – Dashboard, Assets, Reports.
+Component: <TopNavbar /> – Profile and logout.
+Component: <StatCards /> – Asset overview.
+Component: <RecentAssignmentsTable /> – Recent asset allocations.
+
+Page: /assets
+
+Component: <ManagerLayout /> – Reused layout.
+Component: <AssetFilterBar /> – Search and filters.
+Component: <AssetsDataTable /> – Manage asset records.
+Component: <AssignAssetModal /> – Assign asset to employee.
+
+Page: /reports
+
+Component: <ManagerLayout /> – Reused layout.
+Component: <AssetUtilizationChart /> – Usage analytics.
+Component: <DownloadReportButton /> – Export data.
+
+Role: Standard Employee
+
+(Can only view assigned assets and report issues)
+
+Page: /login
+
+Component: <AuthLayout /> – Reused.
+Component: <LoginForm /> – Authentication form.
+
+Page: /my-assets
+
+Component: <EmployeeLayout /> – TopNavbar only (no sidebar).
+Component: <TopNavbar /> – Profile & logout.
+Component: <MyAssetsGrid /> – Cards showing assigned devices.
+Component: <AssetStatusBadge /> – Shows Active/Under Repair.
+Component: <ReportIssueButton /> – Opens issue reporting modal.
+
+Page: /my-assets/[id]
+
+Component: <EmployeeLayout /> – Reused layout.
+Component: <AssetDetailsCard /> – View-only details.
+Component: <IssueHistoryTimeline /> – Past reported issues.
+Component: <SubmitIssueForm /> – Submit new issue.
